@@ -38,7 +38,7 @@ def convert_html(source):
             report.append(('SKIP', frame.get('src', ''), 'Already inside details; review manually'))
             continue
         file_id, resource_key = parsed
-        title = frame.get('title') or 'Pratinjau PDF'
+        title = frame.get('title') or 'PDF Preview'
         # Remove only a directly surrounding, otherwise empty spoiler.
         before, after = frame.previous_sibling, frame.next_sibling
         spoiler = re.fullmatch(r'\s*\[su_spoiler(?:\s+[^\]]*)?\]\s*', str(before or ''))
@@ -50,7 +50,7 @@ def convert_html(source):
         if resource_key:
             details['data-resource-key'] = resource_key
         summary = soup.new_tag('summary')
-        summary.string = 'Tampilkan/Sembunyikan Berkas'
+        summary.string = 'Show/Hide Files'
         details.append(summary)
         content = soup.new_tag('div', attrs={'class': 'gdrive-preview-content'})
         content.append(soup.new_tag('div', attrs={'class': 'gdrive-frame-container'}))
@@ -58,7 +58,7 @@ def convert_html(source):
         if resource_key:
             href += '?' + urlencode({'resourcekey': resource_key})
         link = soup.new_tag('a', href=href, target='_blank', rel='noopener noreferrer')
-        link.string = 'Buka di Google Drive'
+        link.string = 'Open in Google Drive'
         content.append(link)
         details.append(content)
         frame.replace_with(details)
