@@ -1,0 +1,219 @@
+/* Google Drive Preview Manager */
+
+.gdrive-preview {
+    --gdrive-background: #ffffff;
+    --gdrive-surface: #f8fafc;
+    --gdrive-border: #d1d5db;
+    --gdrive-text: #1e293b;
+    --gdrive-accent: #2563eb;
+    --gdrive-hover: #eff6ff;
+    --gdrive-radius: 8px;
+
+    display: block;
+    width: 100%;
+    margin: 12px 0;
+    border: 1px solid var(--gdrive-border);
+    border-radius: var(--gdrive-radius);
+    background: var(--gdrive-background);
+    color: var(--gdrive-text);
+    box-sizing: border-box;
+}
+
+/* Summary button */
+
+.gdrive-preview > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    min-height: 44px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--gdrive-text);
+    background: var(--gdrive-surface);
+    border-radius: var(--gdrive-radius);
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+    transition: background-color 150ms ease;
+}
+
+.gdrive-preview > summary::-webkit-details-marker {
+    display: none;
+}
+
+.gdrive-preview > summary::marker {
+    content: "";
+}
+
+/* Expand and collapse indicator */
+
+.gdrive-preview > summary::after {
+    content: "+";
+    flex-shrink: 0;
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--gdrive-accent);
+}
+
+.gdrive-preview[open] > summary::after {
+    content: "\2212";
+}
+
+.gdrive-preview[open] > summary {
+    border-bottom: 1px solid var(--gdrive-border);
+    border-radius: var(--gdrive-radius)
+        var(--gdrive-radius) 0 0;
+}
+
+/* Hover and keyboard accessibility */
+
+@media (hover: hover) {
+    .gdrive-preview > summary:hover {
+        background: var(--gdrive-hover);
+    }
+}
+
+.gdrive-preview > summary:focus-visible,
+.gdrive-preview a:focus-visible {
+    outline: 2px solid var(--gdrive-accent);
+    outline-offset: 3px;
+}
+
+/* Preview content */
+
+.gdrive-preview-content {
+    display: grid;
+    gap: 12px;
+    padding: 12px;
+    min-width: 0;
+}
+
+.gdrive-preview:not([open]) > .gdrive-preview-content {
+    display: none;
+}
+
+/* Responsive iframe container */
+
+.gdrive-frame-container {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 6px;
+    background: var(--gdrive-surface);
+}
+
+.gdrive-frame-container:empty {
+    display: none;
+}
+
+.gdrive-frame-container > iframe {
+    display: block;
+    width: 100%;
+    height: clamp(320px, 75vh, 800px);
+    border: 0;
+    margin: 0;
+    padding: 0;
+    background: var(--gdrive-background);
+}
+
+/* External Google Drive link */
+
+.gdrive-preview-content > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    justify-self: start;
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 1px solid var(--gdrive-border);
+    border-radius: 6px;
+    color: var(--gdrive-accent);
+    background: var(--gdrive-background);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-decoration: none;
+    box-sizing: border-box;
+    transition: background-color 150ms ease;
+}
+
+@media (hover: hover) {
+    .gdrive-preview-content > a:hover {
+        background: var(--gdrive-hover);
+        text-decoration: underline;
+    }
+}
+
+/* Error message */
+
+.gdrive-preview-error {
+    padding: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--gdrive-text);
+}
+
+/* TablePress compatibility */
+
+.tablepress .gdrive-preview {
+    width: 100%;
+    max-width: 100%;
+    margin: 8px 0;
+}
+
+.tablepress .gdrive-preview-content {
+    min-width: 0;
+}
+
+.tablepress .gdrive-preview iframe {
+    max-width: 100%;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+    .gdrive-preview > summary {
+        padding: 12px;
+        font-size: 13px;
+    }
+
+    .gdrive-preview-content {
+        padding: 8px;
+    }
+
+    .gdrive-frame-container > iframe {
+        height: clamp(320px, 65vh, 600px);
+    }
+
+    .gdrive-preview-content > a {
+        width: 100%;
+        justify-self: stretch;
+    }
+}
+
+/* System dark mode */
+
+@media (prefers-color-scheme: dark) {
+    .gdrive-preview {
+        --gdrive-background: #161825;
+        --gdrive-surface: #1e293b;
+        --gdrive-border: #334155;
+        --gdrive-text: #e2e8f0;
+        --gdrive-accent: #93c5fd;
+        --gdrive-hover: #263449;
+    }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .gdrive-preview > summary,
+    .gdrive-preview-content > a {
+        transition: none;
+    }
+}
