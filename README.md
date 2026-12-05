@@ -81,7 +81,7 @@ wordpress-gdrive-converter/
 
 1. **Clone the repository:**
    ```bash
-   git clone [https://github.com/your-username/wordpress-gdrive-html-converter.git](https://github.com/your-username/wordpress-gdrive-html-converter.git)
+   git clone [https://github.com/khoir335/wordpress-gdrive-html-converter.git](https://github.com/khoir335/wordpress-gdrive-html-converter.git)
    cd wordpress-gdrive-html-converter
    ```
 
